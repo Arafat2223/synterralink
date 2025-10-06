@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum IdeaStatus {
+  idea
+  recruiting
+  in_progress
+  completed
+}
+
+model Idea {
+  id           String      @id @default(cuid())
+  title        String
+  slug         String      @unique
+  summary      String
+  description  String
+  tagsCsv      String      // "ecology,ai,art"
+  rolesCsv     String      // "Frontend,PR"
+  country      String?
+  coverUrl     String?
+  status       IdeaStatus  @default(idea)
+  authorName   String
+  authorHandle String?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  applications Application[]
+}
+
+model Application {
+  id           String   @id @default(cuid())
+  ideaId       String
+  role         String
+  message      String
+  applicantName   String  // пока без auth
+  applicantHandle String? // опционально
+  status       String   @default("pending")
+  createdAt    DateTime @default(now())
+
+  idea         Idea     @relation(fields: [ideaId], references: [id], onDelete: Cascade)
+}

@@ -1,0 +1,1 @@
+export default function Page(){return <div className='card p-6'><h1>Профиль</h1><p className='text-slate-400'>Редактирование профиля и список моих идей — позже.</p></div>}

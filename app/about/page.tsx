@@ -1,0 +1,1 @@
+export default function Page(){return <div className='card p-6'><h1>О SynterraLink</h1><p className='text-slate-300 mt-2'>Манифест, принципы и партнёрства. Мы объединяем талантливых людей, которые делают проекты во благо планеты.</p></div>}
